@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visão mensal do orçamento na Orbe Finanças.">
+  <title>Visão mensal | Orbe Finanças</title>
+  <link rel="stylesheet" href="./tailwind.css">
+  <link rel="stylesheet" href="./estilos.css">
+</head>
+<body class="grid min-h-screen lg:grid-cols-[14.5rem_minmax(0,1fr)]">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar flex flex-col gap-6" aria-label="Orbe Finanças">
+    <a class="brand flex items-center gap-3" href="#conteudo">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong class="block">Orbe Finanças</strong><small>Orçamento pessoal</small></span>
+    </a>
+    <nav aria-label="Nesta tela">
+      <p class="sidebar-label">Seu orçamento</p>
+      <ul class="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
+        <li><a class="nav-link" href="#conteudo" aria-current="page">Visão mensal</a></li>
+        <li><a class="nav-link" href="#resumo">Resumo do mês</a></li>
+        <li><a class="nav-link" href="#compromissos">Compromissos</a></li>
+        <li><a class="nav-link" href="#lancamentos">Lançamentos</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-period hidden lg:block">
+      <p>Período atual</p>
+      <strong class="block">Março de 2026</strong>
+      <progress aria-label="Progresso do mês acompanhado" max="100" value="71">71%</progress>
+      <p>71% do mês acompanhado</p>
+    </div>
+  </aside>
+
+  <main id="conteudo" class="min-w-0 space-y-4 p-4 sm:p-6 xl:px-7">
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <p class="eyebrow">Visão geral</p>
+        <h1>Orçamento mensal</h1>
+        <p class="muted">Veja como suas finanças estão neste mês.</p>
+      </div>
+      <time class="period-tag" datetime="2026-03">Março de 2026</time>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-3" aria-label="Principais valores do mês">
+      <article class="panel min-w-0 p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="muted">Total de receitas</h2>
+            <p class="amount">R$ 8.450,00</p>
+          </div>
+          <span class="status-icon income-bg" aria-hidden="true">↓</span>
+        </div>
+        <p class="support income-text">+8,2% em relação a fevereiro</p>
+      </article>
+      <article class="panel min-w-0 p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="muted">Total de despesas</h2>
+            <p class="amount">R$ 5.982,40</p>
+          </div>
+          <span class="status-icon expense-bg" aria-hidden="true">↑</span>
+        </div>
+        <p class="support expense-text">70,8% da receita</p>
+      </article>
+      <article class="panel min-w-0 p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="muted">Saldo disponível</h2>
+            <p class="amount">R$ 2.467,60</p>
+          </div>
+          <span class="status-icon balance-bg" aria-hidden="true">=</span>
+        </div>
+        <p class="support balance-text">29,2% livre para o mês</p>
+      </article>
+    </section>
+
+    <div class="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+      <section class="panel min-w-0 p-5" id="resumo" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Resumo do mês</h2>
+        <p class="muted">Distribuição da sua renda em março</p>
+        <p class="muted mt-5">Renda comprometida</p>
+        <div class="mt-1 flex flex-wrap items-end justify-between gap-2">
+          <p><span class="summary-amount">70,8%</span> <span class="support income-text">dentro do planejado</span></p>
+          <p class="chart-legend"><span class="expense-dot"></span> Despesas <span class="balance-dot"></span> Disponível</p>
+        </div>
+        <progress class="budget-progress mt-3" max="100" value="70.8" aria-label="Percentual da renda comprometida">70,8%</progress>
+        <dl class="breakdown mt-5 grid gap-3 sm:grid-cols-3">
+          <div><dt class="muted">Fixas</dt><dd>R$ 3.202,40</dd></div>
+          <div><dt class="muted">Variáveis</dt><dd>R$ 1.980,10</dd></div>
+          <div><dt class="muted">Parceladas</dt><dd>R$ 799,90</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel min-w-0 p-5" id="compromissos" aria-labelledby="titulo-compromissos">
+        <h2 id="titulo-compromissos">Compromissos próximos</h2>
+        <p class="muted">Próximos 7 dias</p>
+        <ul class="due-list mt-2">
+          <li><time datetime="2026-03-15" class="date-chip date-soon">15 <small>MAR</small></time><span>Internet Fibra<small>Serviços</small></span><strong>R$ 119,90</strong></li>
+          <li><time datetime="2026-03-18" class="date-chip">18 <small>MAR</small></time><span>Energia elétrica<small>Moradia</small></span><strong>R$ 246,70</strong></li>
+          <li><time datetime="2026-03-20" class="date-chip">20 <small>MAR</small></time><span>Academia<small>Saúde</small></span><strong>R$ 129,90</strong></li>
+        </ul>
+      </section>
+
+      <section class="panel min-w-0 p-5" id="lancamentos" aria-labelledby="titulo-lancamentos">
+        <h2 id="titulo-lancamentos">Lançamentos recentes</h2>
+        <table class="transactions mt-3 w-full" aria-labelledby="titulo-lancamentos">
+          <thead>
+            <tr><th scope="col">Lançamento</th><th scope="col" class="date-column">Data</th><th scope="col">Valor</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Salário<small>Receita</small><time class="date-mobile" datetime="2026-03-05">05 mar</time></th>
+              <td class="date-column"><time datetime="2026-03-05">05 mar</time></td>
+              <td class="income-text">+ R$ 6.800,00</td>
+            </tr>
+            <tr>
+              <th scope="row">Supermercado<small>Alimentação</small><time class="date-mobile" datetime="2026-03-12">12 mar</time></th>
+              <td class="date-column"><time datetime="2026-03-12">12 mar</time></td>
+              <td>− R$ 386,20</td>
+            </tr>
+            <tr>
+              <th scope="row">Freelance de design<small>Receita</small><time class="date-mobile" datetime="2026-03-10">10 mar</time></th>
+              <td class="date-column"><time datetime="2026-03-10">10 mar</time></td>
+              <td class="income-text">+ R$ 1.500,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel min-w-0 p-5" aria-labelledby="titulo-distribuicao">
+        <h2 id="titulo-distribuicao">Distribuição das despesas</h2>
+        <ul class="category-list mt-3">
+          <li><span>Moradia</span><span>43%</span><progress max="100" value="43" aria-label="Moradia">43%</progress></li>
+          <li><span>Alimentação</span><span>24%</span><progress class="category-food" max="100" value="24" aria-label="Alimentação">24%</progress></li>
+          <li><span>Transporte</span><span>14%</span><progress class="category-transport" max="100" value="14" aria-label="Transporte">14%</progress></li>
+          <li><span>Outros</span><span>19%</span><progress class="category-other" max="100" value="19" aria-label="Outros">19%</progress></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
